@@ -71,14 +71,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
-  <img src="profile/cards/project-1-light.svg" alt="email-spoofer — Python script for ethical email spoofing, security testing, and awareness simulations." width="49%">
+  <img src="profile/cards/project-1-light.svg" alt="email-spoofer — Python Based script for ethical email spoofing, used primarily for security testing and educational purposes. 🔒📚" width="49%">
 </picture>
 </a>
 <a href="https://github.com/4nuxd/keylogger">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
-  <img src="profile/cards/project-2-light.svg" alt="keylogger — PowerShell-based educational keylogger with Telegram reporting and persistence management." width="49%">
+  <img src="profile/cards/project-2-light.svg" alt="keylogger — This is a PowerShell-based Keylogger designed for educational purposes only. The keylogger records keystrokes, collects system information, and sends the log to a specified Telegram bot. It also maintains persistence across reboots and can manage log file size by archiving when necessary." width="49%">
 </picture>
 </a>
 </p>
@@ -88,14 +88,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
-  <img src="profile/cards/project-3-light.svg" alt="Pathbuster — Path traversal testing toolkit for web app security assessments with customizable payloads." width="49%">
+  <img src="profile/cards/project-3-light.svg" alt="Pathbuster — A path traversal testing toolkit designed for web application security assessments. It provides a systematic way to test endpoints for directory traversal / path traversal vulnerabilities using both built-in payloads and custom-generated ones." width="49%">
 </picture>
 </a>
 <a href="https://github.com/4nuxd/AudioFlux">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
-  <img src="profile/cards/project-4-light.svg" alt="AudioFlux — Real-time music streaming ecosystem integrated with Telegram across devices." width="49%">
+  <img src="profile/cards/project-4-light.svg" alt="AudioFlux — A high-performance, real-time music ecosystem seamlessly integrated with Telegram. Stream, sync, and monitor music playback across devices with millisecond precision." width="49%">
 </picture>
 </a>
 </p>
