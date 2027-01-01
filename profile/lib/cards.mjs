@@ -1064,6 +1064,144 @@ export function renderLatestHeadingCard({ config, data, palette, fontFaceCss }) 
   });
 }
 
+export function renderWriteupsHeadingCard({ config, publications, palette, fontFaceCss }) {
+  return renderSectionHeadingCard({
+    config,
+    palette,
+    fontFaceCss,
+    title: 'Latest Writeups',
+    subtitle: '// 4nuxd.one/writeups',
+    subtitleX: 232,
+    squareCount: 2,
+    isSample: Boolean(publications?.isSample),
+  });
+}
+
+export function renderThreatIntelHeadingCard({ config, publications, palette, fontFaceCss }) {
+  return renderSectionHeadingCard({
+    config,
+    palette,
+    fontFaceCss,
+    title: 'Threat Intel - Threxar',
+    subtitle: '// threxar.4nuxd.one - feed, dark web & research',
+    subtitleX: 286,
+    squareCount: 3,
+    isSample: Boolean(publications?.isSample),
+  });
+}
+
+export function renderPublicationCard({ item, index, isSample, palette, fontFaceCss }) {
+  const W = 630;
+  const H = 210;
+  const durationSec = 12;
+
+  const cleanTitle = cleanLabelText(item.title) || 'Security Publication';
+  const titleLines = wrapLines(cleanTitle, 50, 2);
+
+  const cleanDesc = cleanLabelText(item.description) || 'Published security report and analysis.';
+  const descLines = wrapLines(cleanDesc, 68, 2);
+
+  const kindText = cleanLabelText(item.kind || 'POST').toUpperCase();
+  const kindW = Math.max(54, kindText.length * 7.6 + 18);
+  const dateText = formatMonthYear(item.pubDate) || 'Latest';
+  const categoryText = cleanLabelText(item.category || 'Security');
+  const catLabel =
+    categoryText.length > 26 ? `${categoryText.slice(0, 23)}...` : categoryText;
+  const sourceText = cleanLabelText(item.source || '4nuxd.one');
+  const sourceW = Math.max(76, sourceText.length * 7.6 + 18);
+  const sourceX = +(598 - sourceW).toFixed(1);
+
+  const dotColor =
+    kindText === 'DARK WEB'
+      ? palette.accentStrong
+      : kindText === 'RESEARCH'
+        ? palette.accent
+        : kindText === 'FEED'
+          ? palette.squares[3]
+          : palette.squares[2];
+
+  const css = buildPopKeyframes({
+    prefix: 'pb',
+    buckets: 8,
+    durationSec,
+    buildStartPct: 2 + (index % 2) * 2,
+    buildSpanPct: 16,
+    stepWidthPct: 4.5,
+    fromScale: 0.9,
+    overshootScale: 1.02,
+    fromTranslateY: 6,
+  });
+
+  const sampleBadge = isSample
+    ? `<g class="pb-1">
+    <rect x="458" y="24" width="104" height="22" rx="5" fill="${palette.empty}" stroke="${palette.border}" stroke-width="1"/>
+    <rect x="466" y="31" width="7" height="7" rx="1.5" fill="${palette.accent}"/>
+    <text x="479" y="39" font-size="10.5" font-weight="600" fill="${palette.secondary}">Sample data</text>
+  </g>`
+    : '';
+
+  const titleSvg = titleLines
+    .map(
+      (line, idx) =>
+        `<text class="pb-2" x="30" y="${78 + idx * 22}" font-size="16" font-weight="700" fill="${palette.text}">${esc(line)}</text>`,
+    )
+    .join('\n  ');
+
+  const descY0 = titleLines.length > 1 ? 127 : 114;
+  const descSvg = descLines
+    .map(
+      (line, idx) =>
+        `<text class="pb-3" x="30" y="${descY0 + idx * 19}" font-size="12.5" font-weight="400" fill="${palette.secondary}">${esc(line)}</text>`,
+    )
+    .join('\n  ');
+
+  const body = `
+  <g class="pb-0">
+    <rect x="30" y="26" width="${kindW}" height="22" rx="5" fill="${palette.empty}" stroke="${palette.border}" stroke-width="1"/>
+    <rect x="37" y="33.5" width="7" height="7" rx="1.5" fill="${dotColor}"/>
+    <text x="49" y="40.5" font-size="10.5" font-weight="700" fill="${palette.text}">${esc(kindText)}</text>
+    <text x="${30 + kindW + 12}" y="40.5" font-size="11.5" font-weight="400" fill="${palette.secondary}">${esc(dateText)}</text>
+  </g>
+  ${sampleBadge}
+  <g class="pb-1">
+    <rect x="572" y="24" width="26" height="26" rx="6" fill="${palette.empty}" stroke="${palette.border}" stroke-width="1"/>
+    <path d="M580 42L590 32M582 32h8v8" fill="none" stroke="${palette.accentStrong}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  ${titleSvg}
+  ${descSvg}
+  <g class="pb-4">
+    <rect x="30" y="167" width="11" height="11" rx="3" fill="${dotColor}"/>
+    <text x="48" y="176.5" font-size="12.5" font-weight="700" fill="${palette.text}">${esc(catLabel)}</text>
+  </g>
+  <g class="pb-5">
+    <rect x="${sourceX}" y="161" width="${sourceW}" height="22" rx="5" fill="${palette.empty}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${sourceX + sourceW / 2}" y="175.5" text-anchor="middle" font-size="11" font-weight="700" fill="${palette.secondary}">${esc(sourceText)}</text>
+  </g>`;
+
+  const textUsed = [
+    kindText,
+    dateText,
+    ...titleLines,
+    ...descLines,
+    catLabel,
+    sourceText,
+    isSample ? 'Sample data' : '',
+  ].join('');
+
+  return {
+    svg: buildCardSvg({
+      width: W,
+      height: H,
+      title: `${kindText}: ${cleanTitle}`,
+      palette,
+      fontFaceCss,
+      css,
+      body,
+    }),
+    textUsed,
+  };
+}
+
 export function renderLatestProjectCard({ project, index, isSample, palette, fontFaceCss }) {
   return renderRepoCard({
     project,

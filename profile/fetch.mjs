@@ -2,6 +2,7 @@ import dns from 'node:dns';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchRssFeed } from './lib/rss.mjs';
 
 dns.setDefaultResultOrder('ipv4first');
 
@@ -10,6 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CONFIG_PATH = path.join(__dirname, 'config.json');
 const DATA_DIR = path.join(__dirname, 'data');
 const OUT_PATH = path.join(DATA_DIR, 'github.json');
+const PUBLICATIONS_PATH = path.join(DATA_DIR, 'publications.json');
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 
 const USER_SUMMARY_QUERY = `
@@ -296,14 +298,89 @@ async function fetchAllPublicRepos(token, login) {
   return repos;
 }
 
+async function fetchPublications(config) {
+  const pubCfg = config.publications || {};
+  const specs = [
+    {
+      key: 'writeups',
+      url: pubCfg.writeupsFeed || 'https://4nuxd.one/feed.xml',
+      source: '4nuxd.one',
+      kind: 'WRITEUP',
+      defaultCategory: 'Writeup',
+      filter: () => true,
+    },
+    {
+      key: 'feed',
+      url: pubCfg.threatIntelFeed || 'https://threxar.4nuxd.one/rss.xml',
+      source: 'threxar.4nuxd.one',
+      kind: 'FEED',
+      defaultCategory: 'Threat Feed',
+      filter: (item) => item.link.includes('/feed/'),
+    },
+    {
+      key: 'darkweb',
+      url: pubCfg.darkWebFeed || 'https://threxar.4nuxd.one/dark-web-monitoring/rss.xml',
+      source: 'threxar.4nuxd.one',
+      kind: 'DARK WEB',
+      defaultCategory: 'Dark Web',
+      filter: () => true,
+    },
+    {
+      key: 'research',
+      url: pubCfg.researchFeed || 'https://threxar.4nuxd.one/research/rss.xml',
+      source: 'threxar.4nuxd.one',
+      kind: 'RESEARCH',
+      defaultCategory: 'Research',
+      filter: () => true,
+    },
+  ];
+
+  const results = {};
+  let anyFetched = false;
+
+  await Promise.all(
+    specs.map(async (s) => {
+      try {
+        const items = await fetchRssFeed(s.url, { filter: s.filter, limit: 2, timeoutMs: 25000 });
+        results[s.key] = items.map((item) => ({
+          title: item.title,
+          link: item.link,
+          description: item.description,
+          pubDate: item.pubDate,
+          category: item.category || s.defaultCategory,
+          source: s.source,
+          kind: s.kind,
+        }));
+        if (items.length > 0) anyFetched = true;
+      } catch (err) {
+        console.warn(`Warning: failed to fetch ${s.key} RSS (${s.url}): ${err.message}`);
+        results[s.key] = [];
+      }
+    }),
+  );
+
+  return {
+    fetchedAt: new Date().toISOString(),
+    isSample: !anyFetched,
+    ...results,
+  };
+}
+
 async function main() {
+  const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
+  const publications = await fetchPublications(config);
+  if (!publications.isSample) {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(PUBLICATIONS_PATH, `${JSON.stringify(publications, null, 2)}\n`, 'utf8');
+    console.log(`Saved public RSS feeds (writeups/feed/darkweb/research) to ${path.relative(ROOT, PUBLICATIONS_PATH)}.`);
+  }
+
   const token = (process.env.GITHUB_TOKEN || '').trim();
   if (!token) {
     console.log('GITHUB_TOKEN is not set. Skipping GitHub GraphQL fetch (render will use sample data if github.json is absent).');
     process.exit(0);
   }
 
-  const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const login = config.username;
   if (!login) {
     throw new Error('profile/config.json is missing "username".');
@@ -431,6 +508,7 @@ async function main() {
     latestProjects,
     pinnedProjects,
     aboutCommits,
+    publications,
     calendar: {
       totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
       weeks,

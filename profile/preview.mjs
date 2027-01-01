@@ -9,6 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CARDS_DIR = path.join(__dirname, 'cards');
 const CONFIG_PATH = path.join(__dirname, 'config.json');
 const DATA_PATH = path.join(__dirname, 'data', 'github.json');
+const PUBLICATIONS_PATH = path.join(__dirname, 'data', 'publications.json');
 const PORT = Number(process.env.PORT || 4173);
 
 function esc(s) {
@@ -19,9 +20,13 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
-function renderColumn(mode, config, latestProjects, featuredProjects) {
+function renderColumn(mode, config, latestProjects, featuredProjects, publications) {
   const latest = latestProjects.slice(0, 2);
   const projects = featuredProjects.slice(0, 4);
+  const writeups = publications.writeups.slice(0, 2);
+  const intelFeed = publications.feed.slice(0, 2);
+  const darkweb = publications.darkweb.slice(0, 2);
+  const research = publications.research.slice(0, 2);
   const links = config.links.slice(0, 4);
   const suffix = mode;
 
@@ -66,6 +71,28 @@ function renderColumn(mode, config, latestProjects, featuredProjects) {
           <a href="${esc(projects[2].url)}" target="_blank" rel="noreferrer"><img src="/cards/project-3-${suffix}.svg" alt="${esc(projects[2].name)}" width="49%" /></a>
           <a href="${esc(projects[3].url)}" target="_blank" rel="noreferrer"><img src="/cards/project-4-${suffix}.svg" alt="${esc(projects[3].name)}" width="49%" /></a>
         </p>
+        <p class="row-full">
+          <img src="/cards/writeups-heading-${suffix}.svg" alt="Latest Writeups" width="100%" />
+        </p>
+        <p class="row-pair">
+          <a href="${esc(writeups[0].link)}" target="_blank" rel="noreferrer"><img src="/cards/writeup-1-${suffix}.svg" alt="${esc(writeups[0].title)}" width="49%" /></a>
+          <a href="${esc(writeups[1].link)}" target="_blank" rel="noreferrer"><img src="/cards/writeup-2-${suffix}.svg" alt="${esc(writeups[1].title)}" width="49%" /></a>
+        </p>
+        <p class="row-full">
+          <img src="/cards/threatintel-heading-${suffix}.svg" alt="Threat Intel" width="100%" />
+        </p>
+        <p class="row-pair">
+          <a href="${esc(intelFeed[0].link)}" target="_blank" rel="noreferrer"><img src="/cards/intel-feed-1-${suffix}.svg" alt="${esc(intelFeed[0].title)}" width="49%" /></a>
+          <a href="${esc(intelFeed[1].link)}" target="_blank" rel="noreferrer"><img src="/cards/intel-feed-2-${suffix}.svg" alt="${esc(intelFeed[1].title)}" width="49%" /></a>
+        </p>
+        <p class="row-pair">
+          <a href="${esc(darkweb[0].link)}" target="_blank" rel="noreferrer"><img src="/cards/darkweb-1-${suffix}.svg" alt="${esc(darkweb[0].title)}" width="49%" /></a>
+          <a href="${esc(darkweb[1].link)}" target="_blank" rel="noreferrer"><img src="/cards/darkweb-2-${suffix}.svg" alt="${esc(darkweb[1].title)}" width="49%" /></a>
+        </p>
+        <p class="row-pair">
+          <a href="${esc(research[0].link)}" target="_blank" rel="noreferrer"><img src="/cards/research-1-${suffix}.svg" alt="${esc(research[0].title)}" width="49%" /></a>
+          <a href="${esc(research[1].link)}" target="_blank" rel="noreferrer"><img src="/cards/research-2-${suffix}.svg" alt="${esc(research[1].title)}" width="49%" /></a>
+        </p>
         <p class="row-links">
           ${links
             .map(
@@ -84,17 +111,20 @@ function renderColumn(mode, config, latestProjects, featuredProjects) {
 
 async function buildHtml() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
-  let latestProjects = buildSampleData(config.username).latestProjects;
+  const sample = buildSampleData(config.username);
+  let latestProjects = sample.latestProjects;
   let featuredProjects = config.projects.slice(0, 4);
+  let publications = sample.publications;
+  let parsedGithub = null;
   try {
     const raw = await fs.readFile(DATA_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (parsed?.latestProjects?.length) {
-      latestProjects = parsed.latestProjects;
+    parsedGithub = JSON.parse(raw);
+    if (parsedGithub?.latestProjects?.length) {
+      latestProjects = parsedGithub.latestProjects;
     }
-    if (config.autoFeaturedFromPinned && parsed?.pinnedProjects?.length) {
+    if (config.autoFeaturedFromPinned && parsedGithub?.pinnedProjects?.length) {
       featuredProjects = [
-        ...parsed.pinnedProjects,
+        ...parsedGithub.pinnedProjects,
         ...config.projects,
       ]
         .filter((p, idx, arr) => p && arr.findIndex((x) => x.name === p.name) === idx)
@@ -102,6 +132,24 @@ async function buildHtml() {
     }
   } catch {
     // Use sample latestProjects and config projects when github.json is absent.
+  }
+  try {
+    const pubRaw = await fs.readFile(PUBLICATIONS_PATH, 'utf8');
+    const pubParsed = JSON.parse(pubRaw);
+    if (pubParsed && !pubParsed.isSample) {
+      publications = {
+        writeups: pubParsed.writeups?.length ? pubParsed.writeups : sample.publications.writeups,
+        feed: pubParsed.feed?.length ? pubParsed.feed : sample.publications.feed,
+        darkweb: pubParsed.darkweb?.length ? pubParsed.darkweb : sample.publications.darkweb,
+        research: pubParsed.research?.length ? pubParsed.research : sample.publications.research,
+      };
+    } else if (parsedGithub?.publications && !parsedGithub.publications.isSample) {
+      publications = parsedGithub.publications;
+    }
+  } catch {
+    if (parsedGithub?.publications && !parsedGithub.publications.isSample) {
+      publications = parsedGithub.publications;
+    }
   }
   return `<!doctype html>
 <html lang="en">
@@ -256,8 +304,8 @@ async function buildHtml() {
     </div>
   </div>
   <main id="stage" class="stage">
-    ${renderColumn('light', config, latestProjects, featuredProjects)}
-    ${renderColumn('dark', config, latestProjects, featuredProjects)}
+    ${renderColumn('light', config, latestProjects, featuredProjects, publications)}
+    ${renderColumn('dark', config, latestProjects, featuredProjects, publications)}
   </main>
   <script>
     const stage = document.getElementById('stage');

@@ -100,6 +100,86 @@
 </a>
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/writeups-heading-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/writeups-heading-light.svg">
+  <img src="profile/cards/writeups-heading-light.svg" alt="Latest Writeups on 4nuxd.one" width="100%">
+</picture>
+
+<p align="center">
+<a href="https://4nuxd.one/writeups/tryhackme-advent-of-cyber-2026-day-2-key-under-the-mat-write-up-4nuxd">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/writeup-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/writeup-1-light.svg">
+  <img src="profile/cards/writeup-1-light.svg" alt="TryHackMe Advent of Cyber 2026, Day 2: Key Under the Mat (Write-up) - 4nuxd — 4nuxd.one" width="49%">
+</picture>
+</a>
+<a href="https://4nuxd.one/writeups/tryhackme-advent-of-cyber-2026-day-1-whos-home">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/writeup-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/writeup-2-light.svg">
+  <img src="profile/cards/writeup-2-light.svg" alt="TryHackMe Advent of Cyber 2026, Day 1: Who’s Home? (Write-up) — 4nuxd — 4nuxd.one" width="49%">
+</picture>
+</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/threatintel-heading-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/threatintel-heading-light.svg">
+  <img src="profile/cards/threatintel-heading-light.svg" alt="Threat Intel on threxar.4nuxd.one" width="100%">
+</picture>
+
+<p align="center">
+<a href="https://threxar.4nuxd.one/feed/halo-takes-entire-hosted-psa-platform-offline-afte-0d2b3c21">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/intel-feed-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/intel-feed-1-light.svg">
+  <img src="profile/cards/intel-feed-1-light.svg" alt="Halo Takes Entire Hosted PSA Platform Offline After No-Login Exploit Goes Public — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+<a href="https://threxar.4nuxd.one/feed/axis-bank-discloses-cybersecurity-incident-reports-515a10aa">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/intel-feed-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/intel-feed-2-light.svg">
+  <img src="profile/cards/intel-feed-2-light.svg" alt="Axis Bank Discloses Cybersecurity Incident, Reports No Operational Impact — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://threxar.4nuxd.one/dark-web-monitoring/red-chillies-entertainment-website-defaced-by-clara-web-shell-evidence-points-beyond-a-simple-defacement">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/darkweb-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/darkweb-1-light.svg">
+  <img src="profile/cards/darkweb-1-light.svg" alt="Red Chillies Entertainment Website Defaced by “Clara”: Web Shell Evidence Points Beyond a Simple Defacement — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+<a href="https://threxar.4nuxd.one/dark-web-monitoring/wasp-krka-pharma-india-d7ec54">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/darkweb-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/darkweb-2-light.svg">
+  <img src="profile/cards/darkweb-2-light.svg" alt="Wasp Ransomware Claims Krka Pharma India as New Victim — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://threxar.4nuxd.one/research/halo2shell-critical-pre-authentication-vulnerability-exposes-halopsa-to-full-server-compromise">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/research-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/research-1-light.svg">
+  <img src="profile/cards/research-1-light.svg" alt="Halo2Shell: Critical Pre-Authentication Vulnerability Exposes HaloPSA to Full Server Compromise — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+<a href="https://threxar.4nuxd.one/research/breaking-the-approval-chain-indias-banking-cyber-threats-octoberdecember-2026">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/research-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/research-2-light.svg">
+  <img src="profile/cards/research-2-light.svg" alt="Breaking the Approval Chain: India's Banking Cyber Threats, October–December 2026 — threxar.4nuxd.one" width="49%">
+</picture>
+</a>
+</p>
+
 <p align="center">
 <a href="https://www.instagram.com/4nuxd/">
 <picture>

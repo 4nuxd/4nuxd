@@ -77,6 +77,12 @@
       "tags": ["audioflux", "telegram", "webapp"]
     }
   ],
+  "publications": {
+    "writeupsFeed": "https://4nuxd.one/feed.xml",
+    "threatIntelFeed": "https://threxar.4nuxd.one/rss.xml",
+    "darkWebFeed": "https://threxar.4nuxd.one/dark-web-monitoring/rss.xml",
+    "researchFeed": "https://threxar.4nuxd.one/research/rss.xml"
+  },
   "links": [
     {
       "name": "Instagram",
