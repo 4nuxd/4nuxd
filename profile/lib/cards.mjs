@@ -876,8 +876,6 @@ function renderSectionHeadingCard({
   palette,
   fontFaceCss,
   title,
-  subtitle,
-  subtitleX,
   squareCount = 4,
   isSample = false,
 }) {
@@ -914,12 +912,11 @@ function renderSectionHeadingCard({
   const body = `
   <g class="ph-title">
     ${renderCardTitle(34, 43, title, palette)}
-    <text x="${subtitleX}" y="43" font-size="13" font-weight="400" fill="${palette.secondary}">${esc(subtitle)}</text>
   </g>
   ${squares.join('\n  ')}
   ${isSample ? renderSampleBadge(palette, W, 27) : ''}`;
 
-  const textUsed = `${title.toUpperCase()}${subtitle}${isSample ? 'Sample data' : ''}`;
+  const textUsed = `${title.toUpperCase()}${isSample ? 'Sample data' : ''}`;
 
   return {
     svg: buildCardSvg({
@@ -1057,8 +1054,6 @@ export function renderLatestHeadingCard({ config, data, palette, fontFaceCss }) 
     palette,
     fontFaceCss,
     title: 'Latest Public Projects',
-    subtitle: '// auto-updated from newest GitHub repositories',
-    subtitleX: 300,
     squareCount: 2,
     isSample: Boolean(data.isSample),
   });
@@ -1070,8 +1065,6 @@ export function renderWriteupsHeadingCard({ config, publications, palette, fontF
     palette,
     fontFaceCss,
     title: 'Latest Writeups',
-    subtitle: '// 4nuxd.one/writeups',
-    subtitleX: 232,
     squareCount: 2,
     isSample: Boolean(publications?.isSample),
   });
@@ -1083,8 +1076,6 @@ export function renderThreatIntelHeadingCard({ config, publications, palette, fo
     palette,
     fontFaceCss,
     title: 'Threat Intel - Threxar',
-    subtitle: '// threxar.4nuxd.one - feed, dark web & research',
-    subtitleX: 286,
     squareCount: 3,
     isSample: Boolean(publications?.isSample),
   });
@@ -1219,8 +1210,6 @@ export function renderProjectsHeadingCard({ config, palette, fontFaceCss }) {
     palette,
     fontFaceCss,
     title: 'Featured Projects',
-    subtitle: '// pinned public GitHub repositories',
-    subtitleX: 248,
     squareCount: 4,
     isSample: false,
   });
