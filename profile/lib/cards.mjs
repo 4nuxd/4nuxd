@@ -44,15 +44,11 @@ function languageDotColor(lang, palette) {
   return map[lang] || palette.accent;
 }
 
-/* -------------------------------------------------------------------------- */
-/* 1. Header Card (1280 x 420)                                                */
-/* -------------------------------------------------------------------------- */
 export function renderHeaderCard({ config, palette, portraitGrid, fontFaceCss }) {
   const W = 1280;
   const H = 420;
   const durationSec = 12;
 
-  // Left: 40x40 portrait grid
   const pX0 = 42;
   const pY0 = 41;
   const pCell = 7;
@@ -79,7 +75,6 @@ export function renderHeaderCard({ config, palette, portraitGrid, fontFaceCss })
     }
   }
 
-  // Right: 5x7 pixel name on 44x11 contribution graph grid
   const cols = 44;
   const rows = 11;
   const gX0 = 424;
@@ -144,7 +139,6 @@ export function renderHeaderCard({ config, palette, portraitGrid, fontFaceCss })
     }
   }
 
-  // Role & location underneath
   const handleText = `@${config.username}`;
   const handleW = handleText.length * 10 + 22;
   const roleMaxChars = Math.max(24, Math.floor((808 - handleW - 14) / 11));
@@ -228,9 +222,6 @@ export function renderHeaderCard({ config, palette, portraitGrid, fontFaceCss })
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 2. About Card (1280 x 304)                                                 */
-/* -------------------------------------------------------------------------- */
 export function renderAboutCard({ config, data, palette, fontFaceCss }) {
   const W = 1280;
   const H = 304;
@@ -350,9 +341,6 @@ export function renderAboutCard({ config, data, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 3. Stack Card (1280 x 388)                                                 */
-/* -------------------------------------------------------------------------- */
 export function renderStackCard({ config, palette, fontFaceCss }) {
   const W = 1280;
   const H = 388;
@@ -419,9 +407,6 @@ export function renderStackCard({ config, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 4. Stats Card (630 x 370)                                                  */
-/* -------------------------------------------------------------------------- */
 export function renderStatsCard({ data, palette, fontFaceCss }) {
   const W = 630;
   const H = 370;
@@ -461,7 +446,6 @@ export function renderStatsCard({ data, palette, fontFaceCss }) {
             ),
           );
 
-    // Faint square column background guide (10 empty slots)
     for (let slot = 0; slot < maxBlocks; slot += 1) {
       const sy = bottomY - slot * pitch;
       blocksSvg.push(
@@ -469,7 +453,6 @@ export function renderStatsCard({ data, palette, fontFaceCss }) {
       );
     }
 
-    // Active filled tower blocks dropping in bottom-to-top
     for (let b = 0; b < count; b += 1) {
       const sy = bottomY - b * pitch;
       const lvl = 1 + Math.min(3, Math.floor((b / Math.max(1, maxBlocks - 1)) * 3.99));
@@ -527,9 +510,6 @@ export function renderStatsCard({ data, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 5. Languages Card (630 x 370)                                              */
-/* -------------------------------------------------------------------------- */
 function allocate100Squares(languages) {
   const valid = languages.filter((l) => l.size > 0);
   const total = valid.reduce((sum, l) => sum + l.size, 0);
@@ -645,9 +625,6 @@ export function renderLanguagesCard({ data, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 6. Streak Card (1280 x 310)                                                */
-/* -------------------------------------------------------------------------- */
 const LEVEL_TO_IDX = {
   NONE: 0,
   FIRST_QUARTILE: 1,
@@ -675,7 +652,6 @@ export function renderStreakCard({ data, palette, fontFaceCss }) {
   const firstDate = allDays[0]?.date || '';
   const lastDate = allDays[allDays.length - 1]?.date || '';
 
-  // Collect ordered longest-streak dates for 1-day-at-a-time lighting.
   const streakDays = [];
   if (longest.start && longest.end) {
     for (const d of allDays) {
@@ -698,7 +674,6 @@ export function renderStreakCard({ data, palette, fontFaceCss }) {
     if (firstDay) {
       const m = formatMonthShort(firstDay.date);
       const mx = +(gx0 + wIdx * pitch).toFixed(1);
-      // Skip week 0 if the very next week flips into a new month right next to it.
       const nextMonth = weeks[wIdx + 1]?.days?.[0] ? formatMonthShort(weeks[wIdx + 1].days[0].date) : m;
       if (m !== prevMonth && wIdx < weeks.length - 1 && !(wIdx === 0 && nextMonth !== m) && mx - lastMonthX >= 36) {
         prevMonth = m;
@@ -749,7 +724,6 @@ export function renderStreakCard({ data, palette, fontFaceCss }) {
     });
   });
 
-  // Right-side streak metrics panel
   const totalRange =
     firstDate && lastDate ? `${formatDateLabel(firstDate)} - ${formatDateLabel(lastDate)}` : 'Past 12 months';
   const curRange =
@@ -861,9 +835,6 @@ export function renderStreakCard({ data, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 7. Section Headings (1280 x 76) & Repo Cards (630 x 210)                   */
-/* -------------------------------------------------------------------------- */
 function formatMonthYear(iso) {
   if (!iso) return '';
   const d = new Date(iso);
@@ -957,7 +928,6 @@ function renderRepoCard({ project, index, palette, fontFaceCss, isSample = false
   }
   const tags = rawTags.slice(0, 3);
 
-  // Build right-aligned tag pills on bottom row
   const tagNodes = [];
   let rightCursor = 598;
   for (let i = tags.length - 1; i >= 0; i -= 1) {
@@ -1226,9 +1196,6 @@ export function renderProjectCard({ project, index, palette, fontFaceCss }) {
   });
 }
 
-/* -------------------------------------------------------------------------- */
-/* 8. Link Button Card (300 x 96)                                             */
-/* -------------------------------------------------------------------------- */
 export function renderLinkCard({ link, index, palette, fontFaceCss }) {
   const W = 300;
   const H = 96;
@@ -1291,9 +1258,6 @@ export function renderLinkCard({ link, index, palette, fontFaceCss }) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* 9. Footer Card (1280 x 116)                                                */
-/* -------------------------------------------------------------------------- */
 export function renderFooterCard({ config, palette, fontFaceCss }) {
   const W = 1280;
   const H = 116;

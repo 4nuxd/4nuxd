@@ -199,14 +199,12 @@ async function loadData(username) {
       return { ...parsed, isSample: false };
     }
   } catch {
-    // Fallback to deterministic sample data when profile/data/github.json is absent.
   }
   return buildSampleData(username);
 }
 
 async function writeCardPair(baseName, renderFn) {
   for (const mode of ['light', 'dark']) {
-    // First pass collects the exact characters rendered so JetBrains Mono is subsetted per card.
     const probe = renderFn(mode, '');
     const fontFaceCss = await buildEmbeddedFontCss(probe.textUsed);
     const final = renderFn(mode, fontFaceCss);
@@ -220,7 +218,6 @@ async function loadPublications(data, sampleFallback) {
   try {
     filePub = JSON.parse(await fs.readFile(PUBLICATIONS_PATH, 'utf8'));
   } catch {
-    // Ignore when publications.json has not been fetched yet.
   }
 
   const candidate = filePub && !filePub.isSample ? filePub : data.publications || filePub;

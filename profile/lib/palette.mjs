@@ -23,11 +23,8 @@ export function mixHex(hexA, hexB, t) {
 
 export function buildModePalette(config, mode) {
   const base = config.theme[mode];
-  const sq = base.squares; // [empty, lvl1, lvl2, lvl3, lvl4]
+  const sq = base.squares;
 
-  // 7 portrait shades from background-adjacent to deepest/brightest feature.
-  // Light mode: light -> dark (dark ink features read naturally on light card).
-  // Dark mode: dark -> bright (bright highlight features read naturally on dark card).
   const portraitShades =
     mode === 'light'
       ? [
@@ -49,7 +46,6 @@ export function buildModePalette(config, mode) {
           sq[4],
         ];
 
-  // Language grid colors harmonised with the active theme.
   const languageSwatches =
     mode === 'light'
       ? [sq[3], sq[4], '#D95D39', sq[2], '#8B2635', base.secondary]

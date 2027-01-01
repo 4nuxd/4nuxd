@@ -131,7 +131,6 @@ async function buildHtml() {
         .slice(0, 4);
     }
   } catch {
-    // Use sample latestProjects and config projects when github.json is absent.
   }
   try {
     const pubRaw = await fs.readFile(PUBLICATIONS_PATH, 'utf8');

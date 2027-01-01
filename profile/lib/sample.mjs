@@ -20,7 +20,6 @@ export function buildSampleData(username = '4nuxd') {
   for (let i = 0; i < totalDays; i += 1) {
     const dt = new Date(startDate.getTime() + i * 86400000);
     const iso = dt.toISOString().slice(0, 10);
-    // Deterministic 19-day longest streak window & active tail for visual demonstration.
     const inLongest = i >= 182 && i <= 200;
     const inCurrent = i >= totalDays - 7;
     const r = hashFloat(i + 42);

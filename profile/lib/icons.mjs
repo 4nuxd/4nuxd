@@ -18,7 +18,6 @@ const SLUG_ALIASES = {
   cpp: 'cplusplus',
 };
 
-// Simple line icons (24x24 viewBox) used when simple-icons does not ship a logo.
 const LINE_ICONS = {
   csharp: `
     <polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25" fill="none" stroke="COLOR" stroke-width="1.8" stroke-linejoin="round"/>
@@ -30,7 +29,7 @@ const LINE_ICONS = {
     <path d="M5 17.8c4.2 2.4 9.8 2.4 14 0" fill="none" stroke="COLOR" stroke-width="1.8" stroke-linecap="round"/>
     <path d="M16.8 16.5l2.4 1.2-1.2 2.4" fill="none" stroke="COLOR" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   `,
-  aws: null, // redirects to amazonwebservices below
+  aws: null,
   microsoftazure: `
     <path d="M10.6 4.2L4.2 19.2h4.4l2.1-5.2h4.6l-3.2 5.2h7.7L13.5 4.2h-2.9Z" fill="none" stroke="COLOR" stroke-width="1.8" stroke-linejoin="round"/>
     <path d="M8.8 14l2.7-6.6" fill="none" stroke="COLOR" stroke-width="1.6" stroke-linecap="round"/>

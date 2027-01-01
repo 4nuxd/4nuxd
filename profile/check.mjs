@@ -10,13 +10,11 @@ const README_PATH = path.join(ROOT, 'README.md');
 
 function checkBalancedXml(svg, filename) {
   const withoutDecl = svg.replace(/<\?[\s\S]*?\?>/g, '').replace(/<!--[\s\S]*?-->/g, '');
-  // Check bare ampersands not part of a valid XML entity.
   const badAmp = withoutDecl.match(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/);
   if (badAmp) {
     throw new Error(`${filename}: unescaped "&" found near "${withoutDecl.slice(Math.max(0, badAmp.index - 10), badAmp.index + 20)}"`);
   }
 
-  // Strip style text content so CSS selectors (e.g. `>`) don't confuse tag scanning.
   const stripped = withoutDecl.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, '<style></style>');
   const tagRe = /<\/?([A-Za-z_][\w:.-]*)(?:\s[^<>]*?)?\s*\/?>/g;
   const stack = [];

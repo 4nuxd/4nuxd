@@ -1,4 +1,3 @@
-// Crisp 5x7 uppercase/numeric bitmap glyphs for the header square grid.
 export const GLYPHS_5X7 = {
   A: [
     '01110',
@@ -362,10 +361,6 @@ export const GLYPHS_5X7 = {
   ],
 };
 
-/**
- * Renders an uppercased string (<= 8 chars) as a set of (col, row) coordinates
- * centered inside a `cols x rows` square grid.
- */
 export function buildPixelWordMask(word, totalCols, totalRows) {
   const chars = word.toUpperCase().slice(0, 8).split('');
   const glyphs = chars.map((ch) => GLYPHS_5X7[ch] || GLYPHS_5X7[' ']);

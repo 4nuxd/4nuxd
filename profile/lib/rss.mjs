@@ -15,7 +15,6 @@ function extractTag(block, tagName) {
   const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, 'i');
   const m = block.match(re);
   if (!m) return '';
-  // Unwrap nested CDATA segments (including split ]]]]><![CDATA[> escapes).
   let raw = m[1].replace(/\]\]\]\]><!\[CDATA\[>/g, ']]>');
   raw = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
   raw = decodeEntities(raw);

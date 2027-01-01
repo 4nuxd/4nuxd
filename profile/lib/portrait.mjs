@@ -11,12 +11,6 @@ function colorDist(a, b) {
   return Math.sqrt(dr * dr + dg * dg + db * db);
 }
 
-/**
- * Extracts a 40x40 portrait grid from `imagePath`.
- * Returns a 40x40 matrix of values:
- *   0       = plain background (draw as empty square)
- *   1 .. 7  = normalized foreground brightness bucket (1 = darkest pixel, 7 = brightest pixel)
- */
 export async function buildPortraitGrid(imagePath, cropCfg = {}) {
   const SIZE = 40;
   const img = sharp(imagePath).rotate();
@@ -46,7 +40,6 @@ export async function buildPortraitGrid(imagePath, cropCfg = {}) {
     pixels[i] = [data[o], data[o + 1], data[o + 2], data[o + 3]];
   }
 
-  // Collect corner / top-edge samples to model the plain background.
   const cornerSamples = [];
   for (let y = 0; y < 6; y += 1) {
     for (let x = 0; x < 6; x += 1) {
@@ -55,7 +48,6 @@ export async function buildPortraitGrid(imagePath, cropCfg = {}) {
     }
   }
 
-  // Determine background via flood-fill from top & upper-side perimeter pixels.
   const isBg = new Uint8Array(SIZE * SIZE);
   const queue = [];
 
@@ -92,7 +84,6 @@ export async function buildPortraitGrid(imagePath, cropCfg = {}) {
     if (a < 80) {
       isBg[idx] = 1;
     } else {
-      // Keep central torso/shoulders intact while letting top & upper sides peel away background.
       const nx = (x - (SIZE - 1) / 2) / (SIZE / 2);
       const ny = (y - (SIZE - 1) * 0.56) / (SIZE / 2);
       const inCorePortrait = nx * nx * 1.6 + ny * ny * 0.9 < 0.42;
@@ -120,7 +111,6 @@ export async function buildPortraitGrid(imagePath, cropCfg = {}) {
     }
   }
 
-  // Also clear any isolated transparent pixels.
   const fgLumas = [];
   const rawLuma = new Float32Array(SIZE * SIZE);
   for (let i = 0; i < SIZE * SIZE; i += 1) {
@@ -150,7 +140,6 @@ export async function buildPortraitGrid(imagePath, cropCfg = {}) {
         continue;
       }
       const norm = Math.max(0, Math.min(1, (rawLuma[idx] - pLow) / span));
-      // Mild S-curve contrast boost for crisp 7-level facial features.
       const contrasted = norm * norm * (3 - 2 * norm);
       const bucket = Math.max(1, Math.min(7, 1 + Math.floor(contrasted * 6.999)));
       row.push(bucket);

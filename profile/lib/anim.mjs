@@ -1,9 +1,3 @@
-/**
- * Generates bucketed CSS keyframe animations on a synchronized cycle (10–14s)
- * so every animated square/item starts from its finished resting SVG attribute
- * (preserved for static renders and `prefers-reduced-motion: reduce`), then:
- *   build (0..buildEnd%) -> hold (buildEnd..clearStart%) -> clear (clearStart..clearEnd%) -> pause
- */
 export function buildPopKeyframes({
   prefix = 'p',
   buckets = 24,
