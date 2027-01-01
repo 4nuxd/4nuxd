@@ -1,0 +1,120 @@
+{
+  "username": "4nuxd",
+  "headerName": "ANURAG",
+  "role": "Security Analyst 1 | Red Teamer & Threat Researcher",
+  "location": "Delhi-NCR, India",
+  "photo": "profile/avatar.png",
+  "photoCrop": {
+    "left": 0.24,
+    "top": 0.01,
+    "size": 0.52
+  },
+  "about": [
+    {
+      "message": "feat: building Threxar threat intel & offensive tooling",
+      "date": "today"
+    },
+    {
+      "message": "chore: learning Rust, C# & detection engineering",
+      "date": "this week"
+    },
+    {
+      "message": "ship: LogLens SRE (30GB+ DuckDB analyzer) & cwl-dl",
+      "date": "last month"
+    },
+    {
+      "message": "init: joined GitHub & started offensive security labs",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Rust", "icon": "rust" },
+    { "name": "C#", "icon": "csharp" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "AWS", "icon": "amazonwebservices" },
+    { "name": "Azure", "icon": "microsoftazure" },
+    { "name": "GCP", "icon": "googlecloud" }
+  ],
+  "projects": [
+    {
+      "name": "payment-gateway-scanner",
+      "url": "https://github.com/4nuxd/payment-gateway-scanner",
+      "description": "Scans targets for payment gateways, Cloudflare/WAF, CAPTCHA, and e-commerce stacks.",
+      "language": "Python",
+      "tags": ["Recon", "Scanner", "Security"]
+    },
+    {
+      "name": "Pathbuster",
+      "url": "https://github.com/4nuxd/Pathbuster",
+      "description": "Automated directory and path-traversal discovery toolkit with safe rate limits.",
+      "language": "Python",
+      "tags": ["VAPT", "Fuzzing", "WebSec"]
+    },
+    {
+      "name": "tcp-blast",
+      "url": "https://github.com/4nuxd/tcp-blast",
+      "description": "Fast parallel TCP port scanner written purely in Bash using /dev/tcp.",
+      "language": "Shell",
+      "tags": ["Bash", "Network", "Recon"]
+    },
+    {
+      "name": "email-spoofer",
+      "url": "https://github.com/4nuxd/email-spoofer",
+      "description": "Python script for authorized email spoofing simulations and security awareness testing.",
+      "language": "Python",
+      "tags": ["SocialEng", "Phishing", "Python"]
+    }
+  ],
+  "links": [
+    {
+      "name": "Instagram",
+      "label": "@4nuxd",
+      "url": "https://www.instagram.com/4nuxd/",
+      "icon": "instagram"
+    },
+    {
+      "name": "GitHub",
+      "label": "4nuxd",
+      "url": "https://github.com/4nuxd",
+      "icon": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "label": "in/4nuxd",
+      "url": "https://www.linkedin.com/in/4nuxd/",
+      "icon": "linkedin"
+    },
+    {
+      "name": "Email",
+      "label": "contact@4nuxd.one",
+      "url": "mailto:contact@4nuxd.one",
+      "icon": "mail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "4nuxd-profile-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "check": "node profile/check.mjs",
+    "preview": "node profile/preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.3",
+    "sharp": "0.35.5",
+    "simple-icons": "16.42.0",
+    "subset-font": "2.10.0"
+  }
+}
