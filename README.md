@@ -48,14 +48,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/latest-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/latest-1-light.svg">
-  <img src="profile/cards/latest-1-light.svg" alt="php2shell — Authorized security research scanner and proof-of-concept testing toolkit." width="49%">
+  <img src="profile/cards/latest-1-light.svg" alt="php2shell — This tool is designed for authorized security research and educational purposes only. Do not use against systems you do not own or do not have explicit written permission to test. The author assumes no liability for misuse or damage caused by this tool." width="49%">
 </picture>
 </a>
 <a href="https://github.com/4nuxd/vanguard">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/latest-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/latest-2-light.svg">
-  <img src="profile/cards/latest-2-light.svg" alt="vanguard — Lightweight browser extension surfacing live VirusTotal intelligence and IOCs inline." width="49%">
+  <img src="profile/cards/latest-2-light.svg" alt="vanguard — VirusTotal Smart Inspector is a lightweight browser extension designed to instantly surface VirusTotal intelligence while you browse. It automatically highlights IPs and other common indicators on any webpage, letting you view reputation details through quick popups, context-menu lookups, and inline tooltips." width="49%">
 </picture>
 </a>
 </p>
