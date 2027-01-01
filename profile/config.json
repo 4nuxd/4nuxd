@@ -9,9 +9,11 @@
     "top": 0.01,
     "size": 0.52
   },
+  "autoAboutFromPublic": true,
+  "autoFeaturedFromPinned": true,
   "about": [
     {
-      "message": "feat: building Threxar threat intel & offensive tooling",
+      "message": "feat: building php2shell & offensive security scanners",
       "date": "today"
     },
     {
@@ -19,11 +21,11 @@
       "date": "this week"
     },
     {
-      "message": "ship: LogLens SRE (30GB+ DuckDB analyzer) & cwl-dl",
+      "message": "ship: vanguard VirusTotal extension & tabpulse",
       "date": "last month"
     },
     {
-      "message": "init: joined GitHub & started offensive security labs",
+      "message": "init: joined GitHub & started public security labs",
       "date": "2024"
     }
   ],
@@ -47,32 +49,32 @@
   ],
   "projects": [
     {
-      "name": "payment-gateway-scanner",
-      "url": "https://github.com/4nuxd/payment-gateway-scanner",
-      "description": "Scans targets for payment gateways, Cloudflare/WAF, CAPTCHA, and e-commerce stacks.",
+      "name": "email-spoofer",
+      "url": "https://github.com/4nuxd/email-spoofer",
+      "description": "Python script for ethical email spoofing, security testing, and awareness simulations.",
       "language": "Python",
-      "tags": ["Recon", "Scanner", "Security"]
+      "tags": ["SocialEng", "Phishing", "Python"]
+    },
+    {
+      "name": "keylogger",
+      "url": "https://github.com/4nuxd/keylogger",
+      "description": "PowerShell-based educational keylogger with Telegram reporting and persistence management.",
+      "language": "PowerShell",
+      "tags": ["PowerShell", "RedTeam", "Research"]
     },
     {
       "name": "Pathbuster",
       "url": "https://github.com/4nuxd/Pathbuster",
-      "description": "Automated directory and path-traversal discovery toolkit with safe rate limits.",
+      "description": "Path traversal testing toolkit for web app security assessments with customizable payloads.",
       "language": "Python",
       "tags": ["VAPT", "Fuzzing", "WebSec"]
     },
     {
-      "name": "tcp-blast",
-      "url": "https://github.com/4nuxd/tcp-blast",
-      "description": "Fast parallel TCP port scanner written purely in Bash using /dev/tcp.",
-      "language": "Shell",
-      "tags": ["Bash", "Network", "Recon"]
-    },
-    {
-      "name": "email-spoofer",
-      "url": "https://github.com/4nuxd/email-spoofer",
-      "description": "Python script for authorized email spoofing simulations and security awareness testing.",
-      "language": "Python",
-      "tags": ["SocialEng", "Phishing", "Python"]
+      "name": "AudioFlux",
+      "url": "https://github.com/4nuxd/AudioFlux",
+      "description": "Real-time music streaming ecosystem integrated with Telegram across devices.",
+      "language": "TypeScript",
+      "tags": ["audioflux", "telegram", "webapp"]
     }
   ],
   "links": [

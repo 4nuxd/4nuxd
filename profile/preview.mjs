@@ -19,9 +19,9 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
-function renderColumn(mode, config, latestProjects) {
+function renderColumn(mode, config, latestProjects, featuredProjects) {
   const latest = latestProjects.slice(0, 2);
-  const projects = config.projects.slice(0, 4);
+  const projects = featuredProjects.slice(0, 4);
   const links = config.links.slice(0, 4);
   const suffix = mode;
 
@@ -85,14 +85,23 @@ function renderColumn(mode, config, latestProjects) {
 async function buildHtml() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   let latestProjects = buildSampleData(config.username).latestProjects;
+  let featuredProjects = config.projects.slice(0, 4);
   try {
     const raw = await fs.readFile(DATA_PATH, 'utf8');
     const parsed = JSON.parse(raw);
     if (parsed?.latestProjects?.length) {
       latestProjects = parsed.latestProjects;
     }
+    if (config.autoFeaturedFromPinned && parsed?.pinnedProjects?.length) {
+      featuredProjects = [
+        ...parsed.pinnedProjects,
+        ...config.projects,
+      ]
+        .filter((p, idx, arr) => p && arr.findIndex((x) => x.name === p.name) === idx)
+        .slice(0, 4);
+    }
   } catch {
-    // Use sample latestProjects when github.json is absent.
+    // Use sample latestProjects and config projects when github.json is absent.
   }
   return `<!doctype html>
 <html lang="en">
@@ -220,11 +229,19 @@ async function buildHtml() {
       align-items: stretch;
       gap: 1.5%;
     }
-    .row-pair > a, .row-links > a {
-      display: contents;
+    .row-pair > a {
+      display: block;
+      width: 49.2%;
+      text-decoration: none;
     }
-    .row-pair img { width: 49.2%; }
-    .row-links img { width: 23.5%; }
+    .row-links > a {
+      display: block;
+      width: 23.5%;
+      text-decoration: none;
+    }
+    .row-pair > img { width: 49.2%; }
+    .row-pair > a > img,
+    .row-links > a > img { width: 100%; display: block; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -239,8 +256,8 @@ async function buildHtml() {
     </div>
   </div>
   <main id="stage" class="stage">
-    ${renderColumn('light', config, latestProjects)}
-    ${renderColumn('dark', config, latestProjects)}
+    ${renderColumn('light', config, latestProjects, featuredProjects)}
+    ${renderColumn('dark', config, latestProjects, featuredProjects)}
   </main>
   <script>
     const stage = document.getElementById('stage');

@@ -13,7 +13,7 @@ const OUT_PATH = path.join(DATA_DIR, 'github.json');
 const GRAPHQL_URL = 'https://api.github.com/graphql';
 
 const USER_SUMMARY_QUERY = `
-query($login: String!) {
+query($login: String!, $prQuery: String!, $issueQuery: String!) {
   user(login: $login) {
     login
     name
@@ -21,14 +21,30 @@ query($login: String!) {
     followers {
       totalCount
     }
-    pullRequests(states: [OPEN, CLOSED, MERGED]) {
-      totalCount
-    }
-    issues(states: [OPEN, CLOSED]) {
-      totalCount
-    }
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       totalCount
+    }
+    pinnedItems(first: 6, types: REPOSITORY) {
+      nodes {
+        ... on Repository {
+          name
+          url
+          description
+          isPrivate
+          stargazerCount
+          primaryLanguage {
+            name
+            color
+          }
+          repositoryTopics(first: 3) {
+            nodes {
+              topic {
+                name
+              }
+            }
+          }
+        }
+      }
     }
     contributionsCollection {
       totalCommitContributions
@@ -46,6 +62,12 @@ query($login: String!) {
         }
       }
     }
+  }
+  publicPRs: search(query: $prQuery, type: ISSUE, first: 1) {
+    issueCount
+  }
+  publicIssues: search(query: $issueQuery, type: ISSUE, first: 1) {
+    issueCount
   }
 }
 `;
@@ -81,12 +103,22 @@ query($login: String!, $after: String) {
         description
         createdAt
         pushedAt
+        isPrivate
         isArchived
         stargazerCount
         forkCount
         primaryLanguage {
           name
           color
+        }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              oid
+              messageHeadline
+              committedDate
+            }
+          }
         }
         repositoryTopics(first: 3) {
           nodes {
@@ -159,7 +191,6 @@ function computeStreaks(days) {
     }
   }
 
-  // Current streak: allow today (the final day) to have 0 contributions if yesterday was active.
   let currentCount = 0;
   let currentStart = null;
   let currentEnd = null;
@@ -191,6 +222,50 @@ function computeStreaks(days) {
   };
 }
 
+function formatRelativeOrDate(iso) {
+  if (!iso) return 'recent';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return 'recent';
+  const diffDays = Math.floor((Date.now() - dt.getTime()) / 86400000);
+  if (diffDays <= 0) return 'today';
+  if (diffDays === 1) return 'yesterday';
+  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
+  return dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+function buildPublicAboutCommits(publicRepos, config, createdAtIso) {
+  const fallback = Array.isArray(config.about) ? config.about : [];
+  const newest = publicRepos[0];
+  const second = publicRepos[1];
+  const startYear = createdAtIso ? String(new Date(createdAtIso).getUTCFullYear()) : '2024';
+
+  const row0 = newest
+    ? {
+        message: `feat(${newest.name}): ${newest.commitHeadline || newest.description || 'public repository update'}`,
+        date: formatRelativeOrDate(newest.committedDate || newest.pushedAt),
+      }
+    : fallback[0] || { message: 'feat: building open-source security tools', date: 'today' };
+
+  const row1 = fallback[1] || {
+    message: 'chore: learning Rust, C# & detection engineering',
+    date: 'this week',
+  };
+
+  const row2 = second
+    ? {
+        message: `ship(${second.name}): ${second.description || second.commitHeadline || 'public release'}`,
+        date: formatRelativeOrDate(second.pushedAt || second.createdAt),
+      }
+    : fallback[2] || { message: 'ship: public security repositories', date: 'last month' };
+
+  const row3 = fallback[3]
+    ? { message: fallback[3].message, date: startYear }
+    : { message: 'init: joined GitHub & started public security labs', date: startYear };
+
+  return [row0, row1, row2, row3];
+}
+
 async function fetchLifetimeCommits(token, login, createdAtIso) {
   const startYear = new Date(createdAtIso).getUTCFullYear();
   const now = new Date();
@@ -214,7 +289,7 @@ async function fetchAllPublicRepos(token, login) {
     const data = await graphql(token, REPOS_PAGE_QUERY, { login, after });
     const conn = data?.user?.repositories;
     if (!conn) break;
-    repos.push(...conn.nodes);
+    repos.push(...conn.nodes.filter((r) => !r.isPrivate));
     if (!conn.pageInfo.hasNextPage) break;
     after = conn.pageInfo.endCursor;
   }
@@ -234,7 +309,11 @@ async function main() {
     throw new Error('profile/config.json is missing "username".');
   }
 
-  const summary = await graphql(token, USER_SUMMARY_QUERY, { login });
+  const summary = await graphql(token, USER_SUMMARY_QUERY, {
+    login,
+    prQuery: `author:${login} is:pr is:public`,
+    issueQuery: `author:${login} is:issue is:public`,
+  });
   const user = summary?.user;
   if (!user) {
     throw new Error(`GitHub user "${login}" not found.`);
@@ -266,14 +345,13 @@ async function main() {
   const languages = [...languageMap.values()].sort((a, b) => b.size - a.size);
   const totalLanguageBytes = languages.reduce((sum, l) => sum + l.size, 0);
 
-  const latestProjects = repos
-    .filter((r) => !r.isArchived && r.name.toLowerCase() !== login.toLowerCase())
+  const sortedPublicRepos = repos
+    .filter((r) => !r.isArchived && !r.isPrivate && r.name.toLowerCase() !== login.toLowerCase())
     .sort((a, b) => {
       const ta = Math.max(Date.parse(a.pushedAt || 0), Date.parse(a.createdAt || 0));
       const tb = Math.max(Date.parse(b.pushedAt || 0), Date.parse(b.createdAt || 0));
       return tb - ta;
     })
-    .slice(0, 2)
     .map((r) => ({
       name: r.name,
       url: r.url,
@@ -282,11 +360,37 @@ async function main() {
       stars: r.stargazerCount ?? 0,
       pushedAt: r.pushedAt,
       createdAt: r.createdAt,
+      commitHeadline: r.defaultBranchRef?.target?.messageHeadline || '',
+      committedDate: r.defaultBranchRef?.target?.committedDate || '',
       tags: (r.repositoryTopics?.nodes || [])
         .map((n) => n.topic?.name)
         .filter(Boolean)
         .slice(0, 2),
     }));
+
+  const latestProjects = sortedPublicRepos.slice(0, 2);
+  const pinnedProjects = (user.pinnedItems?.nodes || [])
+    .filter((r) => r && r.name && !r.isPrivate)
+    .slice(0, 4)
+    .map((r) => {
+      const topics = (r.repositoryTopics?.nodes || [])
+        .map((n) => n.topic?.name)
+        .filter(Boolean)
+        .slice(0, 3);
+      const lang = r.primaryLanguage?.name || 'Code';
+      const fallbackTags = topics.length
+        ? topics
+        : [lang, r.stargazerCount > 0 ? `${r.stargazerCount} stars` : 'Pinned'].filter(Boolean);
+      return {
+        name: r.name,
+        url: r.url,
+        description: (r.description || 'Pinned public repository on GitHub.').trim(),
+        language: lang,
+        stars: r.stargazerCount ?? 0,
+        tags: fallbackTags.slice(0, 3),
+      };
+    });
+  const aboutCommits = buildPublicAboutCommits(sortedPublicRepos, config, user.createdAt);
 
   const weeks = user.contributionsCollection.contributionCalendar.weeks.map((w) => ({
     days: w.contributionDays.map((d) => ({
@@ -302,6 +406,7 @@ async function main() {
 
   const payload = {
     source: 'github',
+    visibility: 'public-only',
     fetchedAt: new Date().toISOString(),
     username: user.login,
     profile: {
@@ -311,8 +416,8 @@ async function main() {
     },
     stats: {
       commits: lifetimeCommits,
-      pullRequests: user.pullRequests.totalCount,
-      issues: user.issues.totalCount,
+      pullRequests: summary?.publicPRs?.issueCount ?? 0,
+      issues: summary?.publicIssues?.issueCount ?? 0,
       stars: totalStars,
       repos: user.repositories.totalCount,
       followers: user.followers.totalCount,
@@ -324,6 +429,8 @@ async function main() {
       percent: totalLanguageBytes > 0 ? (lang.size / totalLanguageBytes) * 100 : 0,
     })),
     latestProjects,
+    pinnedProjects,
+    aboutCommits,
     calendar: {
       totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
       weeks,
@@ -333,7 +440,7 @@ async function main() {
 
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(OUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  console.log(`Saved GitHub data for ${login} to ${path.relative(ROOT, OUT_PATH)}.`);
+  console.log(`Saved public GitHub data for ${login} to ${path.relative(ROOT, OUT_PATH)}.`);
 }
 
 main().catch((err) => {

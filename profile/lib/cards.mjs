@@ -33,6 +33,7 @@ function formatMonthShort(iso) {
 function languageDotColor(lang, palette) {
   const map = {
     Python: palette.accentStrong,
+    PowerShell: palette.accent,
     TypeScript: palette.accent,
     JavaScript: palette.squares[2],
     Shell: palette.squares[3],
@@ -230,11 +231,15 @@ export function renderHeaderCard({ config, palette, portraitGrid, fontFaceCss })
 /* -------------------------------------------------------------------------- */
 /* 2. About Card (1280 x 304)                                                 */
 /* -------------------------------------------------------------------------- */
-export function renderAboutCard({ config, palette, fontFaceCss }) {
+export function renderAboutCard({ config, data, palette, fontFaceCss }) {
   const W = 1280;
   const H = 304;
   const durationSec = 12;
-  const commits = config.about.slice(0, 4);
+  const rawCommits =
+    config.autoAboutFromPublic && !data?.isSample && data?.aboutCommits?.length
+      ? data.aboutCommits
+      : config.about;
+  const commits = rawCommits.slice(0, 4);
   const startY = 92;
   const rowStep = 52;
   const branchX = 56;
@@ -243,9 +248,11 @@ export function renderAboutCard({ config, palette, fontFaceCss }) {
   const lineLen = Math.max(10, branchY2 - branchY1);
 
   const rows = commits.map((item, i) => {
+    const cleanMsg = cleanLabelText(item.message) || 'chore: update public repository';
+    const cleanDate = cleanLabelText(item.date) || 'recent';
     const hash = crypto
       .createHash('sha1')
-      .update(`${item.message}|${item.date}`)
+      .update(`${cleanMsg}|${cleanDate}`)
       .digest('hex')
       .slice(0, 7);
     const cy = startY + i * rowStep;
@@ -254,9 +261,9 @@ export function renderAboutCard({ config, palette, fontFaceCss }) {
     const msgX = isHead ? 314 : 172;
     const maxMsgChars = Math.floor((1110 - msgX) / 9.4);
     const msg =
-      item.message.length > maxMsgChars
-        ? `${item.message.slice(0, maxMsgChars - 3)}...`
-        : item.message;
+      cleanMsg.length > maxMsgChars
+        ? `${cleanMsg.slice(0, maxMsgChars - 3)}...`
+        : cleanMsg;
 
     return {
       index: i,
@@ -266,7 +273,7 @@ export function renderAboutCard({ config, palette, fontFaceCss }) {
       nodeFill,
       msgX,
       msg,
-      date: item.date,
+      date: cleanDate,
     };
   });
 
@@ -1074,7 +1081,7 @@ export function renderProjectsHeadingCard({ config, palette, fontFaceCss }) {
     palette,
     fontFaceCss,
     title: 'Featured Projects',
-    subtitle: '// open-source security & research tools',
+    subtitle: '// pinned public GitHub repositories',
     subtitleX: 248,
     squareCount: 4,
     isSample: false,

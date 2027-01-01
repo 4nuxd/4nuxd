@@ -2,7 +2,7 @@ name: Profile Cards
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [repo-published, refresh-cards]
@@ -11,6 +11,8 @@ on:
       - main
     paths:
       - "profile/**"
+      - ".github/workflows/profile-cards.yml"
+      - "package.json"
       - "!profile/cards/**"
 
 permissions:
@@ -18,6 +20,7 @@ permissions:
 
 jobs:
   update-cards:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch GitHub profile data
+      - name: Fetch public GitHub profile data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node profile/fetch.mjs

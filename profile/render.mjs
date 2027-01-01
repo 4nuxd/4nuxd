@@ -37,9 +37,9 @@ function pictureTag({ baseName, alt, width }) {
   ].join('\n');
 }
 
-function buildReadme(config, latestProjects) {
+function buildReadme(config, latestProjects, featuredProjects) {
   const latest = latestProjects.slice(0, 2);
-  const projects = config.projects.slice(0, 4);
+  const projects = featuredProjects.slice(0, 4);
   const links = config.links.slice(0, 4);
   const escAttr = (s) => String(s ?? '').replace(/"/g, '&quot;');
 
@@ -190,7 +190,7 @@ async function main() {
     renderHeaderCard({ config, palette: palettes[mode], portraitGrid, fontFaceCss }),
   );
   await writeCardPair('about', (mode, fontFaceCss) =>
-    renderAboutCard({ config, palette: palettes[mode], fontFaceCss }),
+    renderAboutCard({ config, data, palette: palettes[mode], fontFaceCss }),
   );
   await writeCardPair('stack', (mode, fontFaceCss) =>
     renderStackCard({ config, palette: palettes[mode], fontFaceCss }),
@@ -228,7 +228,15 @@ async function main() {
     renderProjectsHeadingCard({ config, palette: palettes[mode], fontFaceCss }),
   );
 
-  const projects = config.projects.slice(0, 4);
+  const usePinned =
+    config.autoFeaturedFromPinned && !data.isSample && data.pinnedProjects?.length;
+  const projects = [
+    ...(usePinned ? data.pinnedProjects : []),
+    ...(config.projects || []),
+  ]
+    .filter((p, idx, arr) => p && arr.findIndex((x) => x.name === p.name) === idx)
+    .slice(0, 4);
+
   for (let i = 0; i < projects.length; i += 1) {
     await writeCardPair(`project-${i + 1}`, (mode, fontFaceCss) =>
       renderProjectCard({ project: projects[i], index: i, palette: palettes[mode], fontFaceCss }),
@@ -247,7 +255,7 @@ async function main() {
   );
 
   const svgCount = (await fs.readdir(CARDS_DIR)).filter((f) => f.endsWith('.svg')).length;
-  await fs.writeFile(README_PATH, buildReadme(config, latestProjects), 'utf8');
+  await fs.writeFile(README_PATH, buildReadme(config, latestProjects, projects), 'utf8');
   console.log(
     `Rendered ${svgCount} SVG cards into profile/cards/ and updated README.md (${data.isSample ? 'using sample data' : 'using fetched GitHub data'}).`,
   );

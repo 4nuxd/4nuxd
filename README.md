@@ -67,35 +67,35 @@
 </picture>
 
 <p align="center">
-<a href="https://github.com/4nuxd/payment-gateway-scanner">
+<a href="https://github.com/4nuxd/email-spoofer">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
-  <img src="profile/cards/project-1-light.svg" alt="payment-gateway-scanner — Scans targets for payment gateways, Cloudflare/WAF, CAPTCHA, and e-commerce stacks." width="49%">
+  <img src="profile/cards/project-1-light.svg" alt="email-spoofer — Python script for ethical email spoofing, security testing, and awareness simulations." width="49%">
 </picture>
 </a>
-<a href="https://github.com/4nuxd/Pathbuster">
+<a href="https://github.com/4nuxd/keylogger">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
-  <img src="profile/cards/project-2-light.svg" alt="Pathbuster — Automated directory and path-traversal discovery toolkit with safe rate limits." width="49%">
+  <img src="profile/cards/project-2-light.svg" alt="keylogger — PowerShell-based educational keylogger with Telegram reporting and persistence management." width="49%">
 </picture>
 </a>
 </p>
 
 <p align="center">
-<a href="https://github.com/4nuxd/tcp-blast">
+<a href="https://github.com/4nuxd/Pathbuster">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
-  <img src="profile/cards/project-3-light.svg" alt="tcp-blast — Fast parallel TCP port scanner written purely in Bash using /dev/tcp." width="49%">
+  <img src="profile/cards/project-3-light.svg" alt="Pathbuster — Path traversal testing toolkit for web app security assessments with customizable payloads." width="49%">
 </picture>
 </a>
-<a href="https://github.com/4nuxd/email-spoofer">
+<a href="https://github.com/4nuxd/AudioFlux">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
-  <img src="profile/cards/project-4-light.svg" alt="email-spoofer — Python script for authorized email spoofing simulations and security awareness testing." width="49%">
+  <img src="profile/cards/project-4-light.svg" alt="AudioFlux — Real-time music streaming ecosystem integrated with Telegram across devices." width="49%">
 </picture>
 </a>
 </p>
