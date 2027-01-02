@@ -1600,17 +1600,18 @@
   <rect class="cal-23" x="826" y="139.5" width="11.5" height="11.5" rx="2.5" fill="#5A0D12"/>
   <rect class="cal-23" x="826" y="154" width="11.5" height="11.5" rx="2.5" fill="#5A0D12"/>
   <rect class="cal-23" x="826" y="168.5" width="11.5" height="11.5" rx="2.5" fill="#5A0D12"/>
+  <rect class="cal-23" x="826" y="183" width="11.5" height="11.5" rx="2.5" fill="#5A0D12"/>
   <g class="sm-0">
       <rect x="874" y="74" width="372" height="62" rx="10" fill="#24100F" stroke="#2E1A1C" stroke-width="1.1"/>
       <text x="890" y="97" font-size="11.5" font-weight="700" fill="#A98F8B">Total Contributions</text>
-      <text x="890" y="120" font-size="11" font-weight="400" fill="#A98F8B">Dec 28, 2025 - Jan 1, 2027</text>
-      <text x="1230" y="113" text-anchor="end" font-size="20" font-weight="700" fill="#FBF3EC">31,518</text>
+      <text x="890" y="120" font-size="11" font-weight="400" fill="#A98F8B">Dec 28, 2025 - Jan 2, 2027</text>
+      <text x="1230" y="113" text-anchor="end" font-size="20" font-weight="700" fill="#FBF3EC">31,535</text>
     </g>
   <g class="sm-1">
       <rect x="874" y="146" width="372" height="62" rx="10" fill="#24100F" stroke="#2E1A1C" stroke-width="1.1"/>
       <text x="890" y="169" font-size="11.5" font-weight="700" fill="#A98F8B">Current Streak</text>
-      <text x="890" y="192" font-size="11" font-weight="400" fill="#A98F8B">Oct 29, 2026 - Jan 1, 2027</text>
-      <text x="1230" y="185" text-anchor="end" font-size="20" font-weight="700" fill="#FBF3EC">65 days</text>
+      <text x="890" y="192" font-size="11" font-weight="400" fill="#A98F8B">Oct 29, 2026 - Jan 2, 2027</text>
+      <text x="1230" y="185" text-anchor="end" font-size="20" font-weight="700" fill="#FBF3EC">66 days</text>
     </g>
   <g class="sm-2">
       <rect x="874" y="218" width="372" height="62" rx="10" fill="#24100F" stroke="#E1141A" stroke-width="1.5"/>
